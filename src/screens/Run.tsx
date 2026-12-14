@@ -230,9 +230,9 @@ export default function Run({ kind, id }: { kind: 'timer' | 'playlist' | 'tv'; i
           href="https://www.instagram.com/jamesoliveiramg/"
           target="_blank"
           rel="noreferrer"
-          aria-label="Desenvolvido por jamesoliveiramg"
+          aria-label="Desenvolvido por @jamesoliveiramg"
         >
-          Desenvolvido por <strong>jamesoliveiramg</strong>
+          Desenvolvido por <strong>@jamesoliveiramg</strong>
         </a>
       )}
 
