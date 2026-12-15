@@ -1,0 +1,28 @@
+# Roda os testes a cada envio (do X1, do Acer ou de um pull request). Vermelho = a mudança quebrou algo.
+name: Testes
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar
+        run: npm ci --no-audit --no-fund
+      - name: Tipos (TypeScript)
+        run: npm run typecheck
+      - name: Testes
+        run: npm run test
+      - name: Build (o site monta?)
+        run: npm run build
