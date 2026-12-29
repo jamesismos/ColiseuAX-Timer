@@ -1,3 +1,5 @@
+<p align="center"><img src="public/icons/icon-192.png" width="96" alt="Ícone do ColiseuAX Timer"></p>
+
 # ColiseuAX Timer
 
 Timer de treino e placar de Jiu-Jitsu para TV, celular e computador. Feito para a ColiseuAX e a Team Alexandre Xuxa.

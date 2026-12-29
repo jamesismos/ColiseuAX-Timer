@@ -382,10 +382,10 @@ textarea {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
-/* Cores da faixa: prata, com a ponteira vermelha da faixa preta */
+/* Faixa preta com a ponteira vermelha. O contorno prata separa a faixa do fundo escuro */
 .run {
-  --faixa: var(--silver);
-  --ponta: #0b0d0e;
+  --faixa: #0a0b0c;
+  --ponta: var(--silver);
 }
 /* O tempo como faixa: o nó anda, a parte cheia é o que falta */
 .faixa {
@@ -998,5 +998,26 @@ textarea {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+  }
+}
+.faixa-trilho {
+  opacity: 1;
+  background: #ffffff14;
+}
+.faixa-resto {
+  box-shadow: inset 0 2px 0 #d9dadf80, inset 0 -2px 0 #d9dadf80;
+}
+.faixa-graus {
+  top: calc(0.5rem + 2px);
+  height: calc(1.7rem - 4px);
+}
+.faixa-no {
+  color: var(--faixa);
+  stroke-width: 5;
+}
+@media (max-width: 600px) {
+  .faixa-graus {
+    top: calc(0.4rem + 2px);
+    height: calc(1.3rem - 4px);
   }
 }
