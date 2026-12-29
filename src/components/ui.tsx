@@ -96,3 +96,12 @@ export function Chips<T extends string>({ value, options, onChange }: { value: T
     </div>
   )
 }
+
+/** Nó da faixa, usado na faixa de progresso do timer */
+export function No({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 14 100 88" fill="currentColor" aria-hidden>
+      <path d="M2 24H31.5V44H2ZM68.5 24H98V44H68.5ZM41.5 17H58.5A5 5 0 0 1 63.5 22V45.5A5 5 0 0 1 58.5 50.5H41.5A5 5 0 0 1 36.5 45.5V22A5 5 0 0 1 41.5 17ZM30.3 55.5L49.4 55.5L41.8 76.8L24.9 70.8ZM23.4 75.1L40.3 81.1L38.7 85.8L21.7 79.8ZM20.2 84L37.2 90L34 99L17 93ZM54.3 55.5L75.5 55.5L84.6 70.2L69.4 79.8Z" />
+    </svg>
+  )
+}

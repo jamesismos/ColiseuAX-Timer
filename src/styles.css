@@ -382,18 +382,90 @@ textarea {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
-.bar {
-  width: min(80vw, 70rem);
-  height: 0.8rem;
-  background: #ffffff22;
-  border-radius: 99px;
-  overflow: hidden;
+/* Cores da faixa: prata, com a ponteira vermelha da faixa preta */
+.run {
+  --faixa: var(--silver);
+  --ponta: #0b0d0e;
 }
-.bar-fill {
-  height: 100%;
-  background: var(--silver);
-  transform-origin: left;
+/* O tempo como faixa: o nó anda, a parte cheia é o que falta */
+.faixa {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 4.6rem;
+  margin-top: 0.6rem;
+}
+.faixa-trilho,
+.faixa-resto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.5rem;
+  height: 1.7rem;
+  background: var(--faixa);
+}
+.faixa-trilho {
+  opacity: 0.2;
+}
+.faixa-resto {
+  transform-origin: right;
   transition: transform 0.12s linear;
+}
+.faixa-graus {
+  position: absolute;
+  right: 1.6rem;
+  top: 0.5rem;
+  height: 1.7rem;
+  display: flex;
+  padding: 0 0.6rem 0 0.05rem;
+  background: var(--accent);
+}
+.faixa-graus i {
+  width: 0.4rem;
+  margin-left: 0.55rem;
+  background: #fff;
+  opacity: 0.28;
+}
+.faixa-graus i.on {
+  opacity: 1;
+}
+.faixa-nome span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.5rem;
+  height: 1.7rem;
+  padding-right: calc(3.1rem + var(--graus) * 0.95rem);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--faixa);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+.faixa-nome .cheia {
+  color: var(--ponta);
+}
+.faixa-curso {
+  position: absolute;
+  left: 0;
+  right: 5rem;
+  top: 0;
+}
+.faixa-anda {
+  transition: transform 0.12s linear;
+}
+/* O contorno na cor do fundo separa o nó da faixa */
+.faixa-no {
+  display: block;
+  width: 5rem;
+  height: 4.4rem;
+  stroke: var(--ponta);
+  stroke-width: 5;
+  paint-order: stroke;
 }
 .run-next {
   font-size: clamp(1rem, 2.4vw, 2.4rem);
@@ -601,11 +673,8 @@ textarea {
   align-items: flex-start;
   min-width: 0;
 }
-.run-main .bar {
-  width: 100%;
-}
 .run-main .run-time {
-  font-size: clamp(5rem, 20vw, 26rem);
+  font-size: clamp(4.5rem, 17.5vw, 24rem);
 }
 .run-side {
   background: #00000055;
@@ -751,40 +820,34 @@ textarea {
   }
 }
 
+/* Assinatura na mesma linha dos botões, encostada na direita */
 .run-credit {
-  position: fixed;
-  right: 1.2rem;
-  bottom: 1rem;
-  z-index: 5;
+  margin-left: auto;
+  align-self: center;
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid #ffffff20;
-  border-radius: 999px;
-  background: #090c0dbb;
-  color: #c4c9cd;
-  font-size: clamp(0.65rem, 0.85vw, 0.82rem);
-  letter-spacing: 0.025em;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  white-space: nowrap;
   text-decoration: none;
-  backdrop-filter: blur(8px);
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 .run-credit strong {
-  color: #f4f5f6;
+  color: var(--text);
   font-weight: 700;
 }
-.run-credit:hover {
-  color: #fff;
-  border-color: #d10f1c99;
-  background: #14181aee;
+.run-credit:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-@media (max-width: 600px) {
-  /* No celular o selo entra no fim da tela em vez de flutuar sobre os botões */
+@media (max-width: 1000px) {
   .run-credit {
-    position: static;
-    align-self: center;
-    margin-top: 0.8rem;
+    flex: 1 0 100%;
+    justify-content: center;
+    margin: 0;
   }
 }
 
@@ -867,5 +930,99 @@ textarea {
     align-self: end;
     justify-self: center;
     margin: 0.6rem auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .faixa {
+    height: 3.6rem;
+  }
+  .faixa-trilho,
+  .faixa-resto,
+  .faixa-graus,
+  .faixa-nome span {
+    height: 1.3rem;
+    top: 0.4rem;
+  }
+  .faixa-graus {
+    right: 0.8rem;
+  }
+  .faixa-graus i {
+    width: 0.25rem;
+    margin-left: 0.35rem;
+  }
+  .faixa-nome span {
+    padding-right: calc(1.9rem + var(--graus) * 0.6rem);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+  .faixa-no {
+    width: 3.9rem;
+    height: 3.43rem;
+  }
+  .faixa-curso {
+    right: 3.9rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .faixa {
+    margin-top: 0;
+    flex: none;
+  }
+}
+/* Celular deitado: só o tempo, a faixa e os botões */
+@media (orientation: landscape) and (max-height: 520px) {
+  .run {
+    height: 100dvh;
+    min-height: 0;
+    padding: 0.6rem 1rem;
+  }
+  .run-top {
+    flex-wrap: nowrap;
+  }
+  .run-top .logo {
+    height: 2rem;
+  }
+  .run-top .brand-text span,
+  .run-side,
+  .run-credit {
+    display: none;
+  }
+  .run-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .run-main {
+    align-items: center;
+    text-align: center;
+    gap: 0.2rem;
+  }
+  .run-label {
+    font-size: 1.4rem;
+  }
+  .run-main .run-time {
+    font-size: min(42vh, 22vw);
+  }
+  .run-controls {
+    margin-top: 0.5rem;
+    padding: 0.4rem;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+  .run-controls .btn {
+    flex: 1 1 auto;
+    padding: 0.4rem 0.6rem;
+    font-size: 1rem;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .run-main .run-time {
+    font-size: 23vw;
+  }
+  .run-top-actions {
+    flex: 1 1 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 }
