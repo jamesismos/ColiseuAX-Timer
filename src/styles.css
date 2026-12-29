@@ -429,26 +429,6 @@ textarea {
 .faixa-graus i.on {
   opacity: 1;
 }
-.faixa-nome span {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0.5rem;
-  height: 1.7rem;
-  padding-right: calc(3.1rem + var(--graus) * 0.95rem);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  color: var(--faixa);
-  font-size: 1.15rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  white-space: nowrap;
-}
-.faixa-nome .cheia {
-  color: var(--ponta);
-}
 .faixa-curso {
   position: absolute;
   left: 0;
@@ -939,8 +919,7 @@ textarea {
   }
   .faixa-trilho,
   .faixa-resto,
-  .faixa-graus,
-  .faixa-nome span {
+  .faixa-graus {
     height: 1.3rem;
     top: 0.4rem;
   }
@@ -950,11 +929,6 @@ textarea {
   .faixa-graus i {
     width: 0.25rem;
     margin-left: 0.35rem;
-  }
-  .faixa-nome span {
-    padding-right: calc(1.9rem + var(--graus) * 0.6rem);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
   }
   .faixa-no {
     width: 3.9rem;

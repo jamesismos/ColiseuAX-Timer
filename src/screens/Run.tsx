@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Brand, No } from '../components/ui'
 import { playEnd, playPhaseStart, playTick, unlockAudio } from '../lib/audio'
 import {
@@ -131,11 +131,6 @@ function Faixa({ progress, graus, feitos }: { progress: number; graus: number; f
           ))}
         </div>
       )}
-      {/* O nome bordado: escuro na parte cheia, prata na parte que já passou */}
-      <div className="faixa-nome" style={{ '--graus': graus > 1 && graus <= 12 ? graus : 0 } as CSSProperties}>
-        <span>ALEXANDRE XUXA</span>
-        <span className="cheia" style={{ clipPath: `inset(0 0 0 ${progress * 100}%)` }}>ALEXANDRE XUXA</span>
-      </div>
       <div className="faixa-curso">
         <div className="faixa-anda" style={{ transform: `translateX(${progress * 100}%)` }}>
           <No className="faixa-no" />
