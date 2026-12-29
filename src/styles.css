@@ -715,16 +715,21 @@ textarea {
   position: fixed;
   right: 0.8rem;
   bottom: 0.5rem;
+  display: flex;
+  background: var(--bg);
+  border-radius: 99px;
+  padding: 0 0.3rem;
+  font-size: 0.75rem;
+}
+.credit a {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  font-size: 0.7rem;
+  padding: 0.5rem;
   color: var(--muted);
-  opacity: 0.7;
   text-decoration: none;
 }
-.credit:hover {
-  opacity: 1;
+.credit a:hover {
   color: var(--silver);
 }
 
@@ -853,4 +858,14 @@ textarea {
   width: 1.6rem;
   text-align: center;
   flex: none;
+}
+
+/* No celular o crédito entra no fim da página, para não cobrir os botões */
+@media (max-width: 600px) {
+  .credit {
+    position: static;
+    align-self: end;
+    justify-self: center;
+    margin: 0.6rem auto;
+  }
 }
